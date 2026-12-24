@@ -1,203 +1,195 @@
-*{
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fdfaf8;
+    color: #2f3437;
+    font-family: "Rubik", system-ui, sans-serif;
+    line-height: 1.45;
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.75rem max(1.25rem, calc((100vw - 68rem) / 2));
+    background: #b3e5fc;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    line-height: 1.1;
+}
+
+#summary {
+    margin: 0.25rem 0 0;
+}
+
+main {
+    padding: 2rem max(1.25rem, calc((100vw - 68rem) / 2));
+}
+
+#books {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
     margin: 0;
     padding: 0;
-
-}
-body, .container {
-     min-height:100vh;
-     font-family: "Rubik", sans-serif;  
-     overflow: hidden;
-        
-}
-.container{
-    display:grid;
-    grid-template-areas:
-    "sidebar header"
-    "sidebar content";
-    grid-template-columns: 1fr 3.5fr;
-    grid-template-rows: 2fr 9fr;
-     color:#3b3a3a;
+    list-style: none;
 }
 
-.sidebar{
-    grid-area: sidebar;
-    background: #b3e5fc;
-   
-}
-
-.greeting{
-    margin: 1rem;
-}
-.sidebar-con{
-    border-radius: 0.5rem;
-    background-color: #eceff0;
-    width:80%;
-    height: 16%;
-    margin: 2rem;
-    border:1px solid black;
-}
-h5{
-   font-weight: normal;
-   text-align: justify;
-   margin:1.5rem;
-}
-.header{
-    grid-area: header;
-    padding:2rem;
-  
-}
-
-
-.header{
-    display: flex;
-
-}
-.content{
-    grid-area: content;
-    background: #fdfaf8;
-    color: #f68981;
-}
-
-.row-header{
-    text-align: center;
-    font-family: "Rubik", sans-serif;
-   justify-content: space-around;
-    background-color: grey;
-    color: #b3e5fc;
+.book {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #d9e2e6;
     border-radius: 1rem;
-}
-.firstbook {
-    text-align: center;
-}
-h1{
-    font-size: 4rem;
-    margin-right: 10rem;
+    background: #fff;
 }
 
-table{
-    border:1px solid black; 
-    width: 100%;
-    border-collapse: collapse;
-}
-tr,th,td{
-       border:1px solid black; 
-       text-align: left;
-       padding:5px;
-}
-#addnewBook{  
-    border-radius:1.5rem;
-    cursor: pointer;
-    background: url("./img/plus.svg");
-    padding: 10px 15px 10px 50px;
-    background-position: 1rem;
-    background-repeat: no-repeat;
-    background-size: 1.7rem;
-    text-align: left;
-    margin-top:1rem;
-    margin-left: 15rem;
-   
-
-}
-#addnewBook:hover{
-     background-color: #6d6d6d;
-     border: none;
-     color: #b3e5fc;
-}
-.header{
-    display: flex;
-    justify-content: space-around;
-
-}
-.content{
-    width: 90%;
-   margin-left:2.5rem;
-}
-
-dialog{
-    margin: auto;
-    border-radius: 1rem;
-    border: 1px solid black;
+.cover {
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    aspect-ratio: 2 / 3;
     overflow: hidden;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background: #b3e5fc;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
-.form-group{
-    margin:1rem;
+
+img.cover {
+    padding: 0;
+    object-fit: cover;
+}
+
+.details {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
-/* widen the input field
-add text validation*/
-.outer-form{
-    width: 100%;
-   
+
+.details h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.25;
 }
-input[type="text"], input[type="file"]{
-    padding:0.5rem;
-    background: #f6f7f7;
+
+.details p {
+    margin: 0.25rem 0 0;
 }
-input[type="radio"]{
+
+.details .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+}
+
+button {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #7a868c;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
 }
-#notes{
-   height:4rem;
-}
-input,input[type="file"], textarea{
-    background: #f6f7f7;
 
-}
-input[type="number"]{
-    padding:0.5rem;
-
-}
-section {
-    padding:1rem 6rem 1rem;
-
-}
-h2{
-    font-size: 2rem;
-    text-align: center;
+button:hover {
+    background: #eef6fa;
 }
 
-.close, .addbookBtn{
-    width: fit-content;
+.primary {
+    border-color: #14506e;
+    background: #14506e;
+    color: #fff;
+    font-weight: 500;
 }
-/*add an html and css for a modal of add books*/
-.dialogBtn{
+
+.primary:hover {
+    background: #0e3d55;
+}
+
+.is-read {
+    border-color: #2c7a4b;
+    background: #e3f5ea;
+}
+
+dialog {
+    width: min(100% - 2rem, 28rem);
+    max-height: calc(100vh - 2rem);
+    padding: 1.5rem;
+    border: 0;
+    border-radius: 1rem;
+    color: inherit;
+}
+
+dialog::backdrop {
+    background: rgb(20 40 50 / 0.55);
+}
+
+dialog h2 {
+    margin: 0 0 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.9rem;
+    font-weight: 500;
+}
+
+label input:not([type="checkbox"]),
+textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.65rem;
+    border: 1px solid #7a868c;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-weight: 400;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.check input {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+#form-error {
+    margin: 0;
+    color: #a3262a;
+}
+
+.actions {
     display: flex;
     justify-content: flex-end;
-    width: 94%;
-    gap: 8px;
-   
-}
-.close, .addbookBtn {
-    padding: 0.4rem 0.8rem;
-    cursor: pointer;
-    border-radius: 5px;
-    border: none;
-     
+    gap: 0.6rem;
+    margin-top: 0.5rem;
 }
 
-
-.close{
-    border: 1px solid #6d6d6d;
-}
-
-.close:hover{
-    background-color:#ded9d9;
-}
-.addbookBtn{
-    background-color: #5fb0d5;
-    color: white;
-}
-.addbookBtn:hover{
-    background-color: #489ec6;
-}
-/* text validation for input/styling*/
-
-input:focus, textarea:focus{
-    outline-color:#a8e6cf;
-
-}
-
-p{
-    color: black;
+:focus-visible {
+    outline: 3px solid #14506e;
+    outline-offset: 2px;
 }
