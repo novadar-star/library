@@ -3,150 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Keep track of the books you read. Your list is saved in your browser.">
     <title>Library</title>
-    <link rel="stylesheet" href="style.css">
-      <link rel="icon" type="image/x-icon" href="img/book.png"> 
+    <link rel="icon" type="image/png" href="img/book.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="sidebar">
-        <div class="greeting">
-        <h2>Welcome Reader!</h2>
+    <header>
+        <div>
+            <h1>Library</h1>
+            <p id="summary" role="status"></p>
         </div>
-        <div class = "sidebar-con">
-            <h5>
-                Hi there! This is a library to keep track of the books you read
-                in terms of its title, author, pages, notes/opinions and status of it.
+        <button type="button" id="add-book" class="primary">Add a book</button>
+    </header>
 
-            </h5></div>
-        </div>
-        <div class="header"> 
-            <h1>LIBRARY</h1>
-            <div class="addbook">
-                <button id="addnewBook">Add New Book</button>
-            </div> 
-            
-        </div>
-        <div class="content">
-            <div class="row-header">
-                 
-                    
-                   
-                </div>
-                <div class="main-content"></div>
-                <table>
-                    <thead>
-                        <tr class="row-header">
-                            <td class="firstbook">COVER</td>
-                            <td class ="firstbook">TITLE</td>
-                            <td class ="firstbook">AUTHOR</td>
-                            <td class ="firstbook">PAGES</td>
-                            <td class ="firstbook">NOTES</td>
-                            <td class ="firstbook">STATUS</td>
-                             <td class ="firstbook"></td>
-                        </tr>
-                    </thead>
-            
-                    <tr>
-                        <td><img src="./img/snakewood.jpg" data-index="0" width="100" height="100" style="display:block; margin: auto;"></td>
+    <main>
+        <ul id="books"></ul>
+        <p id="empty" hidden>No books yet. Add the first one.</p>
+    </main>
 
-                        <td>Snakewood</td>
-                        <td>Adrian Selby</td>
-                        <td>410</td>
-                        <td>best book ever :3</td>
-                        <td>read</td>
-                          <td><button class ="deleteBtn">Remove</button></td>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+        <form id="book-form">
+            <h2 id="dialog-title">Add a book</h2>
 
-                    </tr>
-                        <td><img src="./img/peculiar.jpg" data-index="0" width="100" height="100" style="display:block; margin: auto;"></td>
+            <label for="title">Title
+                <input id="title" name="title" type="text" placeholder="e.g. A Little Life" maxlength="150" required>
+            </label>
+            <label for="author">Author
+                <input id="author" name="author" type="text" placeholder="e.g. Hanya Yanagihara" maxlength="100" required>
+            </label>
+            <label for="pages">Number of pages
+                <input id="pages" name="pages" type="number" min="1" max="99999" placeholder="e.g. 340">
+            </label>
+            <label for="cover">Cover photo (optional)
+                <input id="cover" name="cover" type="file" accept="image/*">
+            </label>
+            <label for="notes">Notes
+                <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="e.g. so heartbreaking :("></textarea>
+            </label>
+            <label class="check" for="read">
+                <input id="read" name="read" type="checkbox"> I've read this
+            </label>
 
-                        <td>Peculiar's Tale</td>
-                        <td>AnakniRizal</td>
-                        <td>230</td>
-                        <td>Done</td>
-                        <td>read</td>
-                          <td><button class ="deleteBtn">Remove</button></td>
-                    </tr>
-                    
-                    <tbody></tbody>
-                </table>
-
+            <p id="form-error" role="alert"></p>
+            <div class="actions">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" class="primary">Add book</button>
             </div>
-       
-
-        <dialog id="dialog">
-            <form method = "dialog">
-                <section>
-                <h2 class="dialog-title">Add New Book</h2>
-
-                <div class="outer-form">
-                <div class="form-group">
-                    <label for="title">Title</label>
-                    <input id="title" name ="title" type="text"  placeholder="e.g. A Little Life" autocomplete="on">
-                </div>
-                 <div class="form-group">
-                    <label for="author">Author</label>
-                    <input id="author" name="author" type="text" placeholder="e.g. Hanya Yanagihara" autocomplete="on"> 
-                </div>
-               
-                 <div class="form-group">
-                    <label for="numofPages">Number of Pages</label>
-                    <input id="numofPages" name="numofPages" type="number" placeholder="e.g. 340" >
-                </div>
-            
-                <!---->
-                 <div class="form-group">
-                    <label for="file">Upload Cover Photo</label>
-                    <input id="file" type="file" data-index="0" onChange="swapImage(this)"  accept="image/*">
-                <img src="https://dummyimage.com/50x50/000/fff" data-index="0" width="20" height="20">
-                </div>
-                
-
-            
-
-                <div class="form-group">
-                    <label>Reading Status</label>
-                    <div class="radio">          
-
-                    <input id="read" name="read" type="radio">
-                    <label for="read">Read</label>
-
-                    <input id="unread" name="read" type="radio">
-                    <label for="unread">Unread</label>
-                    </div>
-
-                </div>
-
-             
-                <div class="form-group">
-                    <label for="notes">Notes</label>
-                    <input id="notes" name="notes" type="text" placeholder= " e.g. so heartbreaking :("></input>
-                </div>
-
-                  <div class="dialogBtn">
-                    <button class="close">Cancel</button>
-                    <button class="addbookBtn" type="submit">Add Book</button>
-                </div>
-
-                </div>
-                <div>             
-                </div>
-                </section>
-
-
-
-            
-            </form>
-        </dialog>
-        <!--test for iterating-->
-          <h1 id="display"></h1>
-          <button id="remove"></button>
-    </div>
-     </div>
-
+        </form>
+    </dialog>
 
     <script src="app.js"></script>
 </body>
